@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bifoliar Evolución Mac OS</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- LADO CLÁSICO -->
+<div class="os-container">
+    <div class="flip-card" id="classicCard">
+        <!-- FRENTE -->
+        <div class="card-face card-front classic-front">
+            <div class="menubar classic-menubar">
+                🍎 Archivo Editar Ver Especial
+            </div>
+            <div class="desktop classic-desktop" id="classicDesktop">
+                <!-- Ventana principal de bienvenida -->
+                <div class="classic-window draggable" style="top:30px;left:20px;width:280px;height:200px;">
+                    <div class="classic-window-header">Bienvenidos a MAC OS</div>
+                    <div class="classic-window-content">
+                        <div class="logo-container">
+                            <img src="apple_logo_classic.png" alt="Apple Logo Classic" class="logo-image-classic">
+                            <strong>MAC OS</strong>
+                        </div>
+                        Desde mis primeros pasos como interfaz gráfica hasta mi versión actual.
+                        <br><br>
+                        <em>Una revolución que comenzó en 1984...</em>
+                    </div>
+                </div>
+                
+                <!-- Segunda ventana - Información de creador -->
+                <div class="classic-window draggable" style="top:250px;left:80px;width:260px;height:160px;">
+                    <div class="classic-window-header">Acerca de Mac OS</div>
+                    <div class="classic-window-content">
+                        Mi creador es <strong>Apple Inc.</strong>; nací para ofrecer una experiencia gráfica.
+                        <br><br>
+                        <div class="logo-container">
+                            <img src="apple_inc_logo_classic.png" alt="Apple Inc. Logo Classic" class="logo-image-classic">
+                            <span>Apple Inc.</span>
+                        </div>
+                        <em>Inspiración: <strong>Xerox PARC</strong></em>
+                        <br>
+                        <small>Centro de investigación pionero en interfaces gráficas</small>
+                    </div>
+                </div>
+
+                <!-- Iconos clásicos -->
+                <div class="classic-icon draggable" style="top:350px;left:30px;">
+                    <div class="classic-icon-image">🗑️</div>
+                    <div class="classic-icon-label">Papelera</div>
+                </div>
+                
+                <div class="classic-icon draggable" style="top:350px;left:100px;" id="diskIcon">
+                    <div class="classic-icon-image">💾</div>
+                    <div class="classic-icon-label">Mi Disco</div>
+                </div>
+
+                <!-- Línea de tiempo (oculta inicialmente) -->
+                <div class="timeline-window draggable" id="timelineWindow" style="top:100px;left:150px; width:350px; height:400px;">
+                    <div class="timeline-header">
+                        <span>Historia de Mac OS</span>
+                        <span class="close-btn" onclick="closeWindow('timelineWindow')">×</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-item">
+                            <div class="timeline-year">Mac OS (System 1) – 1984</div>
+                            <img src="macos_system1_screenshot.webp" alt="Mac OS System 1" class="timeline-image">
+                            Primera interfaz gráfica de Apple. Revolucionó la computación personal.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Mac OS 9 – 1999</div>
+                            <img src="macos9_screenshot.png" alt="Mac OS 9" class="timeline-image">
+                            Última versión del sistema clásico. Incorporó multitarea cooperativa.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Mac OS X 10.0 "Cheetah" – 2001</div>
+                            <img src="macos_cheetah_screenshot.png" alt="Mac OS X Cheetah" class="timeline-image">
+                            Nuevo núcleo basado en UNIX. Cambio revolucionario.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Mac OS X 10.4 "Tiger" – 2005</div>
+                            <img src="macos_tiger_screenshot.png" alt="Mac OS X Tiger" class="timeline-image">
+                            Spotlight y Dashboard. Búsqueda universal y widgets interactivos.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Mac OS X 10.7 "Lion" – 2011</div>
+                            <img src="macos_lion_screenshot.png" alt="Mac OS X Lion" class="timeline-image">
+                            Integración con App Store. Distribución digital.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">macOS 10.12 "Sierra" – 2016</div>
+                            <img src="macos_sierra_screenshot.jpg" alt="macOS Sierra" class="timeline-image">
+                            Cambio de nombre a macOS, integración con Siri.
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">macOS 11 "Big Sur" – 2020</div>
+                            <img src="macos_bigsur_screenshot.png" alt="macOS Big Sur" class="timeline-image">
+                            Rediseño visual y soporte para chips Apple Silicon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- REVERSO CLÁSICO -->
+        <div class="card-face card-back classic-back">
+            <div class="hardware-display">
+                <div class="screen-border">
+                    <div class="screen-content classic-screen">
+                        <div class="classic-boot-message">
+                            Macintosh System 6.0.8<br>
+                            Loading OS...<br><br>
+                            Memory Test: OK<br>
+                            Disk Drive: OK<br>
+                            Keyboard: OK<br>
+                            Mouse: OK<br><br>
+                            Booting from ROM...
+                        </div>
+                        <div class="classic-apple-icon"></div>
+                    </div>
+                </div>
+                <div class="hardware-label">
+                    <div class="label-title">Elementos Fundamentales del Sistema Operativo</div>
+                </div>
+            </div>
+            <!-- Conceptos de hardware/firmware en el reverso clásico -->
+            <div class="concept-icons-container classic-concepts">
+                <div class="concept-icon classic-icon" id="classicBootromConceptIcon">
+                    <div class="classic-icon-image">💾</div>
+                    <div class="classic-icon-label">BootROM</div>
+                </div>
+                <div class="concept-icon classic-icon" id="classicPostConceptIcon">
+                    <div class="classic-icon-image">✅</div>
+                    <div class="classic-icon-label">POST</div>
+                </div>
+                <div class="concept-icon classic-icon" id="classicFirmwareConceptIcon">
+                    <div class="classic-icon-image">⚙️</div>
+                    <div class="classic-icon-label">Firmware</div>
+                </div>
+            </div>
+
+            <!-- Ventanas de conceptos (se muestran al hacer clic en los iconos de concepto) -->
+            <div id="classicConceptWindowsContainer"></div>
+        </div>
+    </div>
+    <div class="flip-button" onclick="flipCard('classicCard')">↻</div>
+</div>
+
+<!-- LADO MODERNO -->
+<div class="os-container">
+    <div class="flip-card" id="modernCard">
+        <!-- FRENTE -->
+        <div class="card-face card-front modern-front">
+            <div class="menubar modern-menubar">
+                🍎 Finder Archivo Editar Ver Ir Ventana Ayuda
+            </div>
+            <div class="desktop modern-desktop" id="modernDesktop">
+                <!-- Ventana principal - Mi Mac -->
+                <div class="modern-window draggable" style="top:30px;left:20px;width:380px;height:280px;">
+                    <div class="modern-window-header">
+                        <div class="traffic-lights">
+                            <div class="traffic-light close"></div>
+                            <div class="traffic-light minimize"></div>
+                            <div class="traffic-light maximize"></div>
+                        </div>
+                        <div class="modern-window-title">Mi Mac</div>
+                    </div>
+                    <div class="modern-window-content scrollable-content" style="max-height: 220px; overflow-y: auto; padding: 20px;">
+                        <div class="logo-container" style="margin-bottom: 16px;">
+                            <img src="apple_logo_modern.png" alt="Apple Logo Modern" class="logo-image-modern">
+                            <div>
+                                <strong style="font-size: 18px; color: #1d1d1f; display: block;">macOS</strong>
+                                <small style="color: #666; font-size: 12px;">Sistema Operativo Apple</small>
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, rgba(0,122,255,0.15), rgba(88,86,214,0.15)); padding: 16px; border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(0,122,255,0.2);">
+                            <h4 style="color: #007AFF; margin-bottom: 12px; font-size: 14px;">🔗 Integración Total</h4>
+                            <p style="line-height: 1.6; font-size: 13px; margin-bottom: 12px;">
+                                Creado por Apple para integrar hardware y software propio con el objetivo de ofrecer una experiencia fluida.
+                            </p>
+                            <div style="background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px; color: #333;">
+                                💡 <strong>Filosofía:</strong> Un ecosistema unificado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Segunda ventana - Características -->
+                <div class="modern-window draggable" style="top:320px;left:100px;width:360px;height:260px;">
+                    <div class="modern-window-header">
+                        <div class="traffic-lights">
+                            <div class="traffic-light close"></div>
+                            <div class="traffic-light minimize"></div>
+                            <div class="traffic-light maximize"></div>
+                        </div>
+                        <div class="modern-window-title">Características Distintivas</div>
+                    </div>
+                    <div class="modern-window-content scrollable-content" style="max-height: 200px; overflow-y: auto; padding: 20px;">
+                        <div style="background: linear-gradient(135deg, rgba(52,199,89,0.15), rgba(48,176,199,0.15)); padding: 16px; border-radius: 16px; border: 1px solid rgba(52,199,89,0.2);">
+                            <h4 style="color: #34C759; margin-bottom: 12px; font-size: 14px;">🛡️ Mis pilares fundamentales</h4>
+                            <p style="line-height: 1.6; font-size: 13px; margin-bottom: 16px;">
+                                Me definen la estabilidad (núcleo UNIX), una interfaz consistente y optimización para el hardware Apple.
+                            </p>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                                <div style="background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px;">
+                                    🔧 <strong>Núcleo UNIX:</strong> Estabilidad robusta
+                                </div>
+                                <div style="background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px;">
+                                    🎨 <strong>Interfaz coherente:</strong> Diseño pulido
+                                </div>
+                                <div style="background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px;">
+                                    ☁️ <strong>Servicios integrados:</strong> iCloud, Spotlight, Siri
+                                </div>
+                                <div style="background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px;">
+                                    🔄 <strong>Continuidad:</strong> Ecosistema conectado
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iconos modernos -->
+                <div class="modern-icon draggable" style="top:420px;left:50px;" id="memoryIcon">
+                    <div class="modern-icon-image" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4); font-size: 28px;">🧠</div>
+                    <div class="modern-icon-label">Memoria</div>
+                </div>
+                
+                <div class="modern-icon draggable" style="top:420px;left:130px;" id="creativeIcon">
+                    <div class="modern-icon-image" style="background: linear-gradient(135deg, #667eea, #764ba2); font-size: 28px;">🎨</div>
+                    <div class="modern-icon-label">Creative Suite</div>
+                </div>
+
+                <!-- Dock -->
+                <div class="dock">
+                    <div class="dock-icon spotlight-icon" title="Spotlight" style="background: linear-gradient(135deg, #007AFF, #5AC8FA);">🔍</div>
+                    <div class="dock-icon mail-icon" title="Mail" style="background: linear-gradient(135deg, #007AFF, #40A9FF);">📧</div>
+                    <div class="dock-icon safari-icon" title="Safari" style="background: linear-gradient(135deg, #007AFF, #5856D6);">🌐</div>
+                    <div class="dock-icon pages-icon" title="Pages" style="background: linear-gradient(135deg, #FF9500, #FF2D92);">📝</div>
+                    <div class="dock-icon facetime-icon" title="FaceTime" style="background: linear-gradient(135deg, #34C759, #30D158);">📹</div>
+                    <div class="dock-icon trash-icon" title="Papelera" style="background: linear-gradient(135deg, #8E8E93, #636366);">🗑️</div>
+                </div>
+
+                <!-- Ventanas de aplicaciones (ocultas por defecto) -->
+                <div id="appWindowsContainer"></div>
+            </div>
+        </div>
+        
+        <!-- REVERSO MODERNO -->
+        <div class="card-face card-back modern-back">
+            <div class="hardware-display">
+                <div class="circuit-board-grid">
+                    <div class="circuit-path path-1"></div>
+                    <div class="circuit-path path-2"></div>
+                    <div class="circuit-path path-3"></div>
+                    <div class="chip chip-1" title="CPU"></div>
+                    <div class="chip chip-2" title="RAM"></div>
+                    <div class="chip chip-3" title="SSD"></div>
+                    <div class="chip chip-4" title="Firmware"></div>
+                </div>
+                <div class="screen-border modern-screen-border">
+                    <div class="screen-content modern-screen">
+                        <div class="code-line"><span>>>></span> Initializing macOS...</div>
+                        <div class="code-line"><span>>>></span> Checking BootROM integrity... <span class="status-ok">[OK]</span></div>
+                        <div class="code-line"><span>>>></span> Running Power-On Self-Test (POST)... <span class="status-ok">[PASSED]</span></div>
+                        <div class="code-line"><span>>>></span> Loading UEFI into memory... <span class="status-ok">[DONE]</span></div>
+                        <div class="code-line"><span>>>></span> Mounting APFS volume... <span class="status-ok">[SUCCESS]</span></div>
+                        <div class="code-line"><span>>>></span> Starting Darwin (UNIX-based kernel)...</div>
+                        <div class="code-line"><span>>>></span> Allocating system resources...</div>
+                        <div class="code-line"><span>>>></span> Launching critical services...</div>
+                        <div class="code-line"><span>>>></span> Displaying login screen...</div>
+                        <div class="cursor">_</div>
+                    </div>
+                </div>
+                <div class="hardware-label modern-label">
+                    <div class="label-title">Elementos Fundamentales del Sistema Operativo</div>
+                </div>
+            </div>
+            <!-- Conceptos de hardware/firmware en el reverso moderno -->
+            <div class="concept-icons-container modern-concepts">
+                <div class="concept-icon modern-icon" id="modernUnixConceptIcon">
+                    <div class="modern-icon-image" style="background: linear-gradient(135deg, #34C759, #28A745); font-size: 28px;">🐧</div>
+                    <div class="modern-icon-label">UNIX</div>
+                </div>
+                <div class="concept-icon modern-icon" id="modernUefiConceptIcon">
+                    <div class="modern-icon-image" style="background: linear-gradient(135deg, #AF52DE, #6A00A0); font-size: 28px;">🖥️</div>
+                    <div class="modern-icon-label">UEFI</div>
+                </div>
+                <div class="concept-icon modern-icon" id="modernFirmwareConceptIcon">
+                    <div class="modern-icon-image" style="background: linear-gradient(135deg, #FF9500, #E06C00); font-size: 28px;">⚙️</div>
+                    <div class="modern-icon-label">Firmware</div>
+                </div>
+            </div>
+            <!-- Ventanas de conceptos (se muestran al hacer clic en los iconos de concepto) -->
+            <div id="modernConceptWindowsContainer"></div>
+        </div>
+    </div>
+    <div class="flip-button" onclick="flipCard('modernCard')">↻</div>
+</div>
+
+<script type="module">
+// ==========================================
+// UI.JS FUNCTIONS
+// ==========================================
+
+/**
+ * Toggles the 'flipped' class on a given card element.
+ * @param {string} id - The ID of the flip card element.
+ */
+function flipCard(id) {
+    document.getElementById(id).classList.toggle('flipped');
+}
+
+/**
+ * Closes a window by setting its display style to 'none'.
+ * @param {string} windowId - The ID of the window element to close.
+ */
+function closeWindow(windowId) {
+    document.getElementById(windowId).style.display = 'none';
+}
+
+/**
+ * Creates and appends a modern window to the specified container.
+ * @param {string} id - The ID for the new window.
+ * @param {string} title - The title for the window header.
+ * @param {string} contentHTML - The HTML content for the window body.
+ * @param {string} desktopId - The ID of the desktop element where the window will be appended.
+ * @param {object} [position={top: '120px', left: '160px'}] - Optional CSS position (top, left).
+ * @param {object} [size={width: '300px', height: '200px'}] - Optional CSS size (width, height).
+ * @param {boolean} [scrollable=false] - Whether the content area should be scrollable.
+ * @param {boolean} [draggable=true] - Whether the window should be draggable.
+ * @returns {HTMLElement} The created window element.
+ */
+function createModernWindow(id, title, contentHTML, desktopId, position = {}, size = {}, scrollable = false, draggable = true) {
+    const desktop = document.getElementById(desktopId);
+    if (!desktop) {
+        console.error(`Desktop element with ID "${desktopId}" not found.`);
+        return null;
+    }
+
+    const windowElement = document.createElement('div');
+    windowElement.id = id;
+    windowElement.className = `modern-window ${draggable ? 'draggable' : ''} app-window`;
+    windowElement.style.top = position.top || '120px';
+    windowElement.style.left = position.left || '160px';
+    windowElement.style.width = size.width || '300px';
+    windowElement.style.height = size.height || '200px';
+    windowElement.style.display = 'none'; // Hidden by default
+    windowElement.style.zIndex = '1001';
+
+    const contentClass = scrollable ? 'modern-window-content scrollable-content' : 'modern-window-content';
+
+    windowElement.innerHTML = `
+        <div class="modern-window-header">
+            <div class="traffic-lights">
+                <div class="traffic-light close" onclick="closeWindow('${id}')"></div>
+                <div class="traffic-light minimize"></div>
+                <div class="traffic-light maximize"></div>
+            </div>
+            <div class="modern-window-title">${title}</div>
+        </div>
+        <div class="${contentClass}" style="${scrollable ? 'max-height: calc(100% - 40px); overflow-y: auto;' : ''}">
+            ${contentHTML}
+        </div>
+    `;
+
+    desktop.appendChild(windowElement);
+    return windowElement;
+}
+
+/**
+ * Creates and appends a classic window to the specified container.
+ * @param {string} id - The ID for the new window.
+ * @param {string} title - The title for the window header.
+ * @param {string} contentHTML - The HTML content for the window body.
+ * @param {string} desktopId - The ID of the desktop element where the window will be appended.
+ * @param {object} [position={top: '100px', left: '150px'}] - Optional CSS position (top, left, width, height).
+ * @param {boolean} [draggable=true] - Whether the window should be draggable.
+ * @returns {HTMLElement} The created window element.
+ */
+function createClassicWindow(id, title, contentHTML, desktopId, position = {}, draggable = true) {
+    const desktop = document.getElementById(desktopId);
+    if (!desktop) {
+        console.error(`Desktop element with ID "${desktopId}" not found.`);
+        return null;
+    }
+
+    const windowElement = document.createElement('div');
+    windowElement.id = id;
+    windowElement.className = `classic-window ${draggable ? 'draggable' : ''}`;
+    windowElement.style.top = position.top || '100px';
+    windowElement.style.left = position.left || '150px';
+    windowElement.style.width = position.width || '350px';
+    windowElement.style.height = position.height || 'auto';
+    windowElement.style.display = 'none'; // Hidden by default
+    windowElement.style.zIndex = '1000';
+
+    windowElement.innerHTML = `
+        <div class="classic-window-header">
+            <span>${title}</span>
+            <span class="close-btn" onclick="closeWindow('${id}')">×</span>
+        </div>
+        <div class="classic-window-content">
+            ${contentHTML}
+        </div>
+    `;
+
+    desktop.appendChild(windowElement);
+    return windowElement;
+}
+
+// ==========================================
+// DRAG.JS FUNCTIONS
+// ==========================================
+
+let dragged = null;
+let offsetX = 0;
+let offsetY = 0;
+let parentBounds = null;
+
+/**
+ * Initializes draggable functionality for all elements with the 'draggable' class.
+ */
+function setupDraggableElements() {
+    document.querySelectorAll('.draggable').forEach(el => {
+        // Ensure the element is not a concept icon or a concept window
+        if (!el.classList.contains('concept-icon') && !el.classList.contains('concept-window')) {
+            el.addEventListener('mousedown', startDrag);
+        }
+    });
+
+    // Add event listeners for hover effects to traffic lights and dock icons
+    document.querySelectorAll('.traffic-light').forEach(light => {
+        light.addEventListener('click', (e) => {
+            e.stopPropagation();
+            light.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                light.style.transform = 'scale(1.1)';
+            }, 100);
+        });
+    });
+}
+
+/**
+ * Handles the mousedown event to start dragging an element.
+ * @param {MouseEvent} e - The mouse event.
+ */
+function startDrag(e) {
+    e.preventDefault();
+    dragged = this;
+    parentBounds = dragged.parentElement.getBoundingClientRect();
+    
+    const rect = dragged.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    
+    // Add class for visual effects
+    dragged.style.zIndex = '999';
+    dragged.style.transform = 'scale(1.02)';
+    dragged.style.boxShadow = '0 8px 25px rgba(0,0,0,0.3)';
+    
+    document.addEventListener('mousemove', onDrag);
+    document.addEventListener('mouseup', stopDrag);
+}
+
+/**
+ * Handles the mousemove event during dragging.
+ * @param {MouseEvent} e - The mouse event.
+ */
+function onDrag(e) {
+    if (!dragged) return;
+    
+    const newX = e.clientX - parentBounds.left - offsetX;
+    const newY = e.clientY - parentBounds.top - offsetY;
+    
+    // Limit movement within the desktop
+    const maxX = parentBounds.width - dragged.offsetWidth;
+    const maxY = parentBounds.height - dragged.offsetHeight;
+    
+    const clampedX = Math.max(0, Math.min(newX, maxX));
+    const clampedY = Math.max(0, Math.min(newY, maxY));
+    
+    dragged.style.left = clampedX + 'px';
+    dragged.style.top = clampedY + 'px';
+}
+
+/**
+ * Handles the mouseup event to stop dragging.
+ */
+function stopDrag() {
+    if (dragged) {
+        dragged.style.zIndex = '';
+        dragged.style.transform = '';
+        dragged.style.boxShadow = '';
+    }
+    
+    document.removeEventListener('mousemove', onDrag);
+    document.removeEventListener('mouseup', stopDrag);
+    dragged = null;
+}
+
+// ==========================================
+// DOCK.JS FUNCTIONS
+// ==========================================
+
+/**
+ * Initializes functionality for dock icons and specific desktop icons.
+ * @param {Function} openAppWindow - Callback to open a specific application window.
+ * @param {Function} openClassicWindow - Callback to open a classic window (e.g., timeline).
+ * @param {Function} openModernWindow - Callback to open a modern window (e.g., boot, creative).
+ */
+function setupDesktopIcons(openAppWindow, openClassicWindow, openModernWindow) {
+    // Classic OS Icons (Front)
+    const diskIcon = document.getElementById('diskIcon');
+    if (diskIcon) {
+        diskIcon.addEventListener('click', () => {
+            openClassicWindow('timelineWindow');
+        });
+    }
+
+    // Modern OS Icons (Front)
+    const memoryIcon = document.getElementById('memoryIcon');
+    if (memoryIcon) {
+        memoryIcon.addEventListener('click', () => {
+            openModernWindow('bootWindow');
+        });
+    }
+    
+    const creativeIcon = document.getElementById('creativeIcon');
+    if (creativeIcon) {
+        creativeIcon.addEventListener('click', () => {
+            openModernWindow('creativeWindow');
+        });
+    }
+
+    // Note: Concept icons are now handled directly in app.js via setupConceptIcon
+    // and display content within the dedicated `concept-display` divs, not new windows.
+
+    // Dock icons functionality (modern OS)
+    const dockIcons = {
+        'spotlight-icon': 'spotlightWindow',
+        'mail-icon': 'mailWindow',
+        'safari-icon': 'safariWindow',
+        'pages-icon': 'pagesWindow',
+        'facetime-icon': 'facetimeWindow',
+        'trash-icon': 'trashWindow'
+    };
+
+    for (const [className, windowId] of Object.entries(dockIcons)) {
+        const icon = document.querySelector(`.${className}`);
+        if (icon) {
+            icon.addEventListener('click', function() {
+                openAppWindow(windowId);
+                animateDockIcon(this);
+            });
+        }
+    }
+}
+
+/**
+ * Animates a dock icon on click.
+ * @param {HTMLElement} icon - The dock icon element.
+ */
+function animateDockIcon(icon) {
+    icon.style.transform = 'translateY(-12px) scale(0.9)';
+    setTimeout(() => {
+        icon.style.transform = 'translateY(-4px) scale(1.1)';
+    }, 100);
+    setTimeout(() => {
+        icon.style.transform = '';
+    }, 200);
+}
+
+// ==========================================
+// APP.JS - MAIN APPLICATION LOGIC
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Expose functions to the global scope for onclick attributes in HTML
+    window.flipCard = flipCard;
+    window.closeWindow = closeWindow;
+
+    // Dynamically create application windows
+    const appWindowsContainer = document.getElementById('appWindowsContainer');
+
+    // Classic Windows (already in HTML, but timeline now uses createClassicWindow)
+    // The timeline window is still in index.html, but its display is managed by the closeWindow function.
+    // Future classic windows can be created dynamically.
+
+    // Modern Windows
+    createModernWindow(
+        'bootWindow',
+        '🧠 Proceso de Arranque',
+        `<div style="background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(78,205,196,0.15)); padding: 20px; border-radius: 20px; margin-bottom: 16px; border: 1px solid rgba(255,107,107,0.2);">
+            <h4 style="color: #FF6B6B; margin-bottom: 16px; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                ⚡ Pasos de arranque (en primera persona)
+            </h4>
+            <div class="boot-steps">
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,107,107,0.1), rgba(255,107,107,0.05)); border-left-color: #FF6B6B;">
+                    <strong style="color: #FF6B6B;">1. Encendido</strong> — Cuando me enciendes, el firmware despierta el hardware y verifica los componentes básicos.
+                </div>
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,149,0,0.1), rgba(255,149,0,0.05)); border-left-color: #FF9500;">
+                    <strong style="color: #FF9500;">2. POST</strong> — Se realizan pruebas básicas para asegurar que la memoria y los componentes responden correctamente.
+                </div>
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,204,0,0.1), rgba(255,204,0,0.05)); border-left-color: #FFCC00;">
+                    <strong style="color: #FFCC00;">3. Boot Manager</strong> — El gestor de arranque localiza el volumen correcto donde estoy instalado.
+                </div>
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(52,199,89,0.1), rgba(52,199,89,0.05)); border-left-color: #34C759;">
+                    <strong style="color: #34C759;">4. Carga del kernel (XNU)</strong> — Mi núcleo se carga y toma control del sistema.
+                </div>
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(0,122,255,0.1), rgba(0,122,255,0.05)); border-left-color: #007AFF;">
+                    <strong style="color: #007AFF;">5. Kexts y servicios</strong> — Activo controladores y servicios necesarios para el hardware específico.
+                </div>
+                <div class="boot-step" style="background: linear-gradient(90deg, rgba(88,86,214,0.1), rgba(88,86,214,0.05)); border-left-color: #5856D6;">
+                    <strong style="color: #5856D6;">6. Login y sesión</strong> — Finalmente muestro la pantalla de inicio y tu escritorio está listo.
+                </div>
+            </div>
+            <div style="background: rgba(255,255,255,0.3); padding: 12px; border-radius: 12px; margin-top: 16px; font-size: 12px; color: #333;">
+                ⏱️ <strong>Tiempo total:</strong> ~30-60 segundos en un Mac moderno con SSD
+            </div>
+        </div>`,
+        'modernDesktop',
+        { top: '60px', left: '180px' },
+        { width: '420px', height: '380px' },
+        true
+    );
+
+    createModernWindow(
+        'creativeWindow',
+        '🎨 Creative Suite',
+        `<div style="background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.15)); padding: 20px; border-radius: 20px; border: 1px solid rgba(102,126,234,0.2);">
+            <h4 style="color: #667eea; margin-bottom: 16px; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+                ✨ Suite Creativa Profesional
+            </h4>
+            
+            <div class="image-placeholder" style="width: 100%; height: 140px; border-radius: 16px; margin-bottom: 16px; background-image: url('creative_suite_placeholder.png');">
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.2); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
+                <p style="text-align: center; color: #667eea; font-style: italic; font-size: 14px; line-height: 1.5; margin-bottom: 12px;">
+                    Herramientas creativas integradas para diseño, edición y producción multimedia
+                </p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                    <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; font-size: 12px; text-align: center;">
+                        🎨 <strong>Photoshop</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; font-size: 12px; text-align: center;">
+                        🎬 <strong>Premiere</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; font-size: 12px; text-align: center;">
+                        ✨ <strong>After Effects</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; font-size: 12px; text-align: center;">
+                        📐 <strong>Illustrator</strong>
+                    </div>
+                </div>
+            </div>
+        </div>`,
+        'modernDesktop',
+        { top: '90px', left: '160px' },
+        { width: '380px', height: '320px' },
+        true
+    );
+
+    createModernWindow(
+        'spotlightWindow',
+        '🔍 Spotlight',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('spotlight_screenshot.webp'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Búsqueda universal instantánea en todo el sistema.</p>`,
+        'modernDesktop',
+        { top: '150px', left: '200px' },
+        { width: '280px', height: '180px' }
+    );
+
+    createModernWindow(
+        'mailWindow',
+        '📧 Mail',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('mail_screenshot.png'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Cliente de correo integrado con sincronización iCloud.</p>`,
+        'modernDesktop',
+        { top: '180px', left: '220px' },
+        { width: '280px', height: '180px' }
+    );
+
+    createModernWindow(
+        'safariWindow',
+        '🌐 Safari',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('safari_screenshot.jpg'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Navegador web optimizado para privacidad y rendimiento.</p>`,
+        'modernDesktop',
+        { top: '210px', left: '240px' },
+        { width: '280px', height: '180px' }
+    );
+
+    createModernWindow(
+        'pagesWindow',
+        '📝 Pages',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('pages_screenshot.png'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Procesador de textos y maquetación profesional.</p>`,
+        'modernDesktop',
+        { top: '240px', left: '260px' },
+        { width: '280px', height: '180px' }
+    );
+
+    createModernWindow(
+        'facetimeWindow',
+        '📹 FaceTime',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('facetime_screenshot.png'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Videollamadas de alta calidad entre dispositivos Apple.</p>`,
+        'modernDesktop',
+        { top: '270px', left: '280px' },
+        { width: '280px', height: '180px' }
+    );
+
+    createModernWindow(
+        'trashWindow',
+        '🗑️ Papelera',
+        `<div class="image-placeholder" style="width: 100%; height: 80px; background-image: url('trash_screenshot.webp'); border-radius: 8px; margin-bottom: 12px;">
+        </div>
+        <p>Gestión segura de archivos eliminados.</p>`,
+        'modernDesktop',
+        { top: '300px', left: '300px' },
+        { width: '280px', height: '180px' }
+    );
+
+    // Concept content data
+    const classicConcepts = {
+        'bootromConcept': {
+            title: '💾 BootROM',
+            description: 'La <strong>BootROM</strong> es un firmware inmutable que contiene el <strong>POST</strong> y el código esencial para iniciar el gestor de arranque de macOS.'
+        },
+        'postConcept': {
+            title: '✅ POST',
+            description: 'El <strong>POST</strong> (Power-On Self-Test) realiza pruebas de diagnóstico al encender, verificando que los componentes esenciales del Mac funcionen correctamente.'
+        },
+        'firmwareConcept': {
+            title: '⚙️ Firmware',
+            description: 'El <strong>Firmware</strong> es el primer "código" que se ejecuta al encender la máquina. Es el software de bajo nivel que inicia y controla el hardware antes de que macOS cargue.'
+        }
+    };
+
+    const modernConcepts = {
+        'unixConcept': {
+            title: '🐧 UNIX y Darwin',
+            description: 'Desde <strong>Mac OS X (2001)</strong>, el sistema operativo de Apple está basado en una variante de UNIX llamada <strong>Darwin</strong>. Esto le confiere una robusta estabilidad, seguridad y capacidades de multitarea avanzadas.'
+        },
+        'uefiConcept': {
+            title: '🖥️ UEFI',
+            description: '<strong>UEFI</strong> (Unified Extensible Firmware Interface) reemplazó al BIOS, siendo un firmware moderno que ofrece mayor seguridad y arranques más rápidos en Macs.'
+        },
+        'firmwareConcept': {
+            title: '⚙️ Firmware',
+            description: 'El <strong>Firmware</strong> es el primer "código" que se ejecuta al encender la máquina, inicializando el hardware antes de que macOS cargue.'
+        }
+    };
+
+    // Create a single concept display area for each side
+    const classicConceptWindowsContainer = document.getElementById('classicConceptWindowsContainer');
+    const modernConceptWindowsContainer = document.getElementById('modernConceptWindowsContainer');
+
+    function createConceptDisplay(containerId, isModern) {
+        const container = document.getElementById(containerId);
+        if (!container) return null;
+        
+        const displayDiv = document.createElement('div');
+        displayDiv.id = `${containerId}Display`;
+        displayDiv.className = `concept-display ${isModern ? 'modern-back' : 'classic-back'}`;
+        displayDiv.innerHTML = `
+            <h4 id="${containerId}DisplayTitle"></h4>
+            <p id="${containerId}DisplayContent"></p>
+        `;
+        container.appendChild(displayDiv);
+        return displayDiv;
+    }
+
+    const classicDisplay = createConceptDisplay('classicConceptWindowsContainer', false);
+    const modernDisplay = createConceptDisplay('modernConceptWindowsContainer', true);
+
+    // Function to show/hide concept display
+    function showConcept(displayElement, title, content) {
+        if (!displayElement) return;
+        
+        const titleElement = displayElement.querySelector('h4');
+        const contentElement = displayElement.querySelector('p');
+        
+        if (titleElement && contentElement) {
+            titleElement.innerHTML = title;
+            contentElement.innerHTML = content;
+            displayElement.classList.add('show');
+        }
+    }
+
+    function hideConcept(displayElement) {
+        if (displayElement) {
+            displayElement.classList.remove('show');
+        }
+    }
+
+    // Function to handle clicking on concept icons
+    function setupConceptIcon(iconId, conceptData, displayElement) {
+        const icon = document.getElementById(iconId);
+        if (icon && displayElement) {
+            icon.addEventListener('click', () => {
+                // Check if this specific concept is already being displayed
+                const titleElement = displayElement.querySelector('h4');
+                const isCurrentlyDisplayed = displayElement.classList.contains('show') && 
+                                             titleElement && titleElement.innerHTML === conceptData.title;
+
+                // Hide all concept displays first, then show the clicked one (or hide if already showing)
+                hideConcept(classicDisplay);
+                hideConcept(modernDisplay);
+
+                if (!isCurrentlyDisplayed) {
+                    showConcept(displayElement, conceptData.title, conceptData.description);
+                }
+            });
+        }
+    }
+
+    // Setup Classic concept icons
+    if (classicDisplay) {
+        setupConceptIcon('classicBootromConceptIcon', classicConcepts.bootromConcept, classicDisplay);
+        setupConceptIcon('classicPostConceptIcon', classicConcepts.postConcept, classicDisplay);
+        setupConceptIcon('classicFirmwareConceptIcon', classicConcepts.firmwareConcept, classicDisplay);
+    }
+
+    // Setup Modern concept icons
+    if (modernDisplay) {
+        setupConceptIcon('modernUnixConceptIcon', modernConcepts.unixConcept, modernDisplay);
+        setupConceptIcon('modernUefiConceptIcon', modernConcepts.uefiConcept, modernDisplay);
+        setupConceptIcon('modernFirmwareConceptIcon', modernConcepts.firmwareConcept, modernDisplay);
+    }
+
+    // Helper to hide all modern app windows
+    function hideAllAppWindows() {
+        document.querySelectorAll('.modern-window.app-window').forEach(w => w.style.display = 'none');
+    }
+
+    // Function to open specific app window (and hide others)
+    function openAppWindow(windowId) {
+        hideAllAppWindows();
+        const windowElement = document.getElementById(windowId);
+        if (windowElement) {
+            windowElement.style.display = 'block';
+            // Bring to front
+            windowElement.style.zIndex = '1002'; // A higher z-index for the active window
+        }
+    }
+
+    // Function to open specific classic window (timeline is the only dynamic one here)
+    function openClassicWindow(windowId) {
+        const windowElement = document.getElementById(windowId);
+        if (windowElement) {
+            windowElement.style.display = 'block';
+            windowElement.style.zIndex = '1001'; // Ensure classic windows are also on top when opened
+        }
+    }
+
+    // Function to open specific modern window (boot and creative suite)
+    function openModernWindow(windowId) {
+        const windowElement = document.getElementById(windowId);
+        if (windowElement) {
+            windowElement.style.display = 'block';
+            windowElement.style.zIndex = '1001'; // Ensure modern non-dock windows are also on top when opened
+        }
+    }
+
+    // Setup dock and desktop icons functionality
+    setupDesktopIcons(openAppWindow, openClassicWindow, openModernWindow);
+
+    // Now that all dynamic windows are created, setup draggable elements
+    setupDraggableElements();
+
+    // Animation for initial load
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.os-container').forEach((container, index) => {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(50px)';
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, index * 300);
+        });
+    });
+});
+    
+</script>
+</body>
+</html>

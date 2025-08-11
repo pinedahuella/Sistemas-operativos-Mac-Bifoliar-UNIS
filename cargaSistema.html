@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac OS Classic - Arranque</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Chicago', 'Geneva', 'Monaco', monospace;
+            height: 100vh;
+            background: #c0c0c0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(0,0,0,0.02) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* PANTALLA DE FLOPPY DISK */
+        .floppy-screen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #c0c0c0;
+            position: relative;
+            transition: all 0.8s ease;
+        }
+
+        .floppy-screen.hide {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+
+        /* ICONO DE FLOPPY GIGANTE */
+        .floppy-icon {
+            width: 200px;
+            height: 200px;
+            background: #000;
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 
+                inset -3px -3px 0 #808080,
+                inset 3px 3px 0 #ffffff,
+                4px 4px 8px rgba(0,0,0,0.3);
+            animation: floppyBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes floppyBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+
+        .floppy-icon::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 50px;
+            background: #c0c0c0;
+            border-radius: 3px;
+            box-shadow: 
+                inset -1px -1px 0 #808080,
+                inset 1px 1px 0 #ffffff;
+        }
+
+        .floppy-icon::after {
+            content: '';
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 20px;
+            background: #c0c0c0;
+            border-radius: 2px;
+            box-shadow: 
+                inset -1px -1px 0 #808080,
+                inset 1px 1px 0 #ffffff;
+        }
+
+        .floppy-slot {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 8px;
+            background: #000;
+            border-radius: 4px;
+        }
+
+        /* MENSAJE DE INSERCIÓN */
+        .insert-message {
+            background: #ffffff;
+            border: 2px solid #000;
+            border-radius: 8px;
+            padding: 20px 30px;
+            box-shadow: 
+                inset -1px -1px 0 #808080,
+                inset 1px 1px 0 #ffffff,
+                3px 3px 0 #000;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: messageGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes messageGlow {
+            0% { box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #ffffff, 3px 3px 0 #000; }
+            100% { box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #ffffff, 3px 3px 0 #000, 0 0 20px rgba(0,0,255,0.3); }
+        }
+
+        .insert-message h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .insert-message p {
+            font-size: 14px;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        /* BOTÓN DE INSERTAR */
+        .insert-button {
+            background: #c0c0c0;
+            border: 2px solid #000;
+            border-radius: 6px;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 
+                inset -2px -2px 0 #808080,
+                inset 2px 2px 0 #ffffff;
+            transition: all 0.1s ease;
+        }
+
+        .insert-button:hover {
+            background: #d0d0d0;
+        }
+
+        .insert-button:active {
+            box-shadow: 
+                inset 2px 2px 0 #808080,
+                inset -1px -1px 0 #ffffff;
+        }
+
+        /* PANTALLA DE ARRANQUE CLÁSICA */
+        .boot-screen {
+            width: 100%;
+            height: 100%;
+            background: #c0c0c0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .boot-screen.show {
+            display: flex;
+            animation: bootFadeIn 1s ease-out;
+        }
+
+        @keyframes bootFadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* LOGO MAC CLÁSICO */
+        .mac-logo {
+            width: 150px;
+            height: 150px;
+            background: #000;
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .mac-logo::before {
+            content: '🍎';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: #ffffff;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+            100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)); }
+        }
+
+        /* VENTANA DE PROGRESO CLÁSICA */
+        .progress-window {
+            background: #ffffff;
+            border: 2px solid #000;
+            border-radius: 4px;
+            width: 400px;
+            box-shadow: 
+                inset -1px -1px 0 #808080,
+                inset 1px 1px 0 #ffffff,
+                3px 3px 0 #000;
+        }
+
+        .progress-header {
+            background: #c0c0c0;
+            border-bottom: 1px solid #808080;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            box-shadow: 
+                inset -1px -1px 0 #808080,
+                inset 1px 1px 0 #ffffff;
+        }
+
+        .progress-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        /* BARRA DE PROGRESO CLÁSICA */
+        .progress-bar-classic {
+            width: 100%;
+            height: 20px;
+            background: #ffffff;
+            border: 2px inset #c0c0c0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: inset 1px 1px 0 #808080;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                #000,
+                #000 4px,
+                #ffffff 4px,
+                #ffffff 8px
+            );
+            width: 0%;
+            animation: progressFill 8s ease-out forwards;
+            transition: width 0.3s ease;
+        }
+
+        @keyframes progressFill {
+            0% { width: 0%; }
+            15% { width: 12%; }
+            30% { width: 25%; }
+            45% { width: 40%; }
+            60% { width: 60%; }
+            75% { width: 78%; }
+            90% { width: 92%; }
+            100% { width: 100%; }
+        }
+
+        /* MENSAJES DEL SISTEMA CLÁSICOS */
+        .system-log {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: #000;
+            color: #00ff00;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            width: 350px;
+            height: 120px;
+            overflow: hidden;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .log-line {
+            opacity: 0;
+            animation: logAppear 0.5s ease-out forwards;
+            margin-bottom: 2px;
+        }
+
+        .log-line:nth-child(1) { animation-delay: 3s; }
+        .log-line:nth-child(2) { animation-delay: 3.5s; }
+        .log-line:nth-child(3) { animation-delay: 4s; }
+        .log-line:nth-child(4) { animation-delay: 4.5s; }
+        .log-line:nth-child(5) { animation-delay: 5s; }
+        .log-line:nth-child(6) { animation-delay: 5.5s; }
+        .log-line:nth-child(7) { animation-delay: 6s; }
+        .log-line:nth-child(8) { animation-delay: 6.5s; }
+
+        @keyframes logAppear {
+            0% { 
+                opacity: 0; 
+                transform: translateY(10px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* EFECTOS DE SONIDO VISUAL */
+        .sound-indicator {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            box-shadow: 
+                inset -2px -2px 0 #808080,
+                inset 2px 2px 0 #ffffff;
+        }
+
+        .sound-wave {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            animation: soundPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes soundPulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.3);
+                opacity: 0.6;
+            }
+        }
+
+        /* CURSOR CLÁSICO - MANO */
+        .classic-cursor {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNMTAgMkM5IDIgOCAzIDggNEw4IDhDNyA4IDYgOSA2IDEwQzUgMTAgNCAxMSA0IDEyQzMgMTIgMiAxMyAyIDE0TDIgMTZDMiAxNyAzIDE4IDQgMThMMTMgMThDMTQgMTggMTUgMTcgMTUgMTZMMTUgMTFDMTUgMTAgMTQgOSAxMyA5QzEzIDggMTMgNyAxMiA3TDEyIDVDMTMgNSAxNCA0IDE0IDNDMTQgMiAxMyAyIDEyIDJMMTAgMloiIGZpbGw9IndoaXRlIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8Y2lyY2xlIGN4PSIxMCIgY3k9IjQiIHI9IjEiIGZpbGw9ImJsYWNrIi8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIzIiByPSIxIiBmaWxsPSJibGFjayIvPgogIDxjaXJjbGUgY3g9IjgiIGN5PSI2IiByPSIwLjUiIGZpbGw9ImJsYWNrIi8+CiAgPGNpcmNsZSBjeD0iNiIgY3k9IjEwIiByPSIwLjUiIGZpbGw9ImJsYWNrIi8+CiAgPGNpcmNsZSBjeD0iNCIgY3k9IjEyIiByPSIwLjUiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=') no-repeat;
+            pointer-events: none;
+            z-index: 1000;
+            transform-origin: 4px 2px;
+        }
+
+        /* Cursor hover para botones */
+        .insert-button:hover ~ .classic-cursor,
+        .classic-cursor.hover {
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNMTAgMkM5IDIgOCAzIDggNEw4IDhDNyA4IDYgOSA2IDEwQzUgMTAgNCAxMSA0IDEyQzMgMTIgMiAxMyAyIDE0TDIgMTZDMiAxNyAzIDE4IDQgMThMMTMgMThDMTQgMTggMTUgMTcgMTUgMTZMMTUgMTFDMTUgMTAgMTQgOSAxMyA5QzEzIDggMTMgNyAxMiA3TDEyIDVDMTMgNSAxNCA0IDE0IDNDMTQgMiAxMyAyIDEyIDJMMTAgMloiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMSIvPgogIDxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMSIgZmlsbD0iYmxhY2siLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjMiIHI9IjEiIGZpbGw9ImJsYWNrIi8+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjYiIHI9IjAuNSIgZmlsbD0iYmxhY2siLz4KICA8Y2lyY2xlIGN4PSI2IiBjeT0iMTAiIHI9IjAuNSIgZmlsbD0iYmxhY2siLz4KICA8Y2lyY2xlIGN4PSI0IiBjeT0iMTIiIHI9IjAuNSIgZmlsbD0iYmxhY2siLz4KICA8IS0tIFB1bHNhciAtLT4KICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjE7MC44OzEiIGR1cj0iMC41cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KPC9zdmc+Cg==') no-repeat;
+        }
+
+        /* TRANSICIÓN FINAL */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+            z-index: 1000;
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cursor clásico -->
+    <div class="classic-cursor" id="cursor"></div>
+
+    <!-- Pantalla de inserción de floppy -->
+    <div class="floppy-screen" id="floppyScreen">
+        <div class="sound-indicator">
+            <div class="sound-wave"></div>
+        </div>
+
+        <div class="insert-message">
+            <h2>Sistema Mac OS</h2>
+            <p>Por favor inserte el disco de arranque<br>del sistema operativo</p>
+        </div>
+
+        <div class="floppy-icon">
+            <div class="floppy-slot"></div>
+        </div>
+
+        <button class="insert-button" id="insertButton">Insertar Disco</button>
+    </div>
+
+    <!-- Pantalla de arranque -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="sound-indicator">
+            <div class="sound-wave"></div>
+        </div>
+
+        <div class="mac-logo"></div>
+
+        <div class="progress-window">
+            <div class="progress-header">Iniciando Mac OS Classic</div>
+            <div class="progress-content">
+                <div class="progress-text" id="progressText">Leyendo disco de arranque...</div>
+                <div class="progress-bar-classic">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-log">
+            <div class="log-line">ROM v2.3 loaded successfully</div>
+            <div class="log-line">Initializing System 7.5...</div>
+            <div class="log-line">Loading device drivers...</div>
+            <div class="log-line">Mounting startup disk...</div>
+            <div class="log-line">Configuring network services...</div>
+            <div class="log-line">Starting Finder...</div>
+            <div class="log-line">Loading system extensions...</div>
+            <div class="log-line">Welcome to Macintosh</div>
+        </div>
+    </div>
+
+    <!-- Overlay de transición -->
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <script>
+        // Actualizar posición del cursor personalizado (mano)
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.getElementById('cursor');
+            cursor.style.left = (e.clientX - 4) + 'px'; // Ajuste para punto de click de la mano
+            cursor.style.top = (e.clientY - 2) + 'px';
+        });
+
+        // Detectar hover sobre elementos interactivos
+        function updateCursorState() {
+            const cursor = document.getElementById('cursor');
+            const hoveredElement = document.elementFromPoint(event.clientX, event.clientY);
+            
+            if (hoveredElement && (hoveredElement.classList.contains('insert-button') || 
+                hoveredElement.tagName === 'BUTTON')) {
+                cursor.classList.add('hover');
+            } else {
+                cursor.classList.remove('hover');
+            }
+        }
+
+        document.addEventListener('mousemove', updateCursorState);
+
+        // Ocultar cursor por defecto
+        document.body.style.cursor = 'none';
+
+        // Textos de progreso secuenciales
+        const progressTexts = [
+            'Leyendo disco de arranque...',
+            'Verificando integridad del sistema...',
+            'Cargando ROM del sistema...',
+            'Inicializando memoria...',
+            'Configurando dispositivos...',
+            'Cargando System 7.5...',
+            'Iniciando servicios del sistema...',
+            'Preparando Finder...',
+            'Sistema listo'
+        ];
+
+        let currentTextIndex = 0;
+
+        function updateProgressText() {
+            const progressTextElement = document.getElementById('progressText');
+            if (currentTextIndex < progressTexts.length) {
+                progressTextElement.textContent = progressTexts[currentTextIndex];
+                currentTextIndex++;
+                setTimeout(updateProgressText, 1000);
+            }
+        }
+
+        // Simular sonidos con efectos visuales
+        function playBootSound() {
+            const soundIndicators = document.querySelectorAll('.sound-indicator');
+            soundIndicators.forEach(indicator => {
+                indicator.style.animation = 'none';
+                setTimeout(() => {
+                    indicator.style.animation = 'soundPulse 0.5s ease-in-out 3';
+                }, 10);
+            });
+        }
+
+        // Función para insertar el floppy
+        function insertFloppy() {
+            const floppyScreen = document.getElementById('floppyScreen');
+            const bootScreen = document.getElementById('bootScreen');
+            const insertButton = document.getElementById('insertButton');
+            
+            // Deshabilitar el botón
+            insertButton.disabled = true;
+            insertButton.textContent = 'Insertando...';
+            
+            // Reproducir "sonido" de inserción
+            playBootSound();
+            
+            // Animar la inserción del floppy
+            setTimeout(() => {
+                floppyScreen.classList.add('hide');
+                
+                setTimeout(() => {
+                    floppyScreen.style.display = 'none';
+                    bootScreen.classList.add('show');
+                    updateProgressText();
+                    
+                    // Sonido de arranque
+                    setTimeout(playBootSound, 500);
+                }, 800);
+            }, 500);
+        }
+
+        // Función para redirigir al sistema principal
+        function redirectToMainSystem() {
+            const overlay = document.getElementById('transitionOverlay');
+            
+            // Mostrar overlay de transición
+            overlay.classList.add('active');
+            
+            // Redirigir después de la transición
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        // Event listeners
+        document.getElementById('insertButton').addEventListener('click', insertFloppy);
+
+        // Auto-completar después del progreso
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressFill = document.getElementById('progressFill');
+            
+            // Escuchar cuando termina la animación de progreso
+            progressFill.addEventListener('animationend', () => {
+                setTimeout(redirectToMainSystem, 1000);
+            });
+        });
+
+        // Permitir inserción con Enter o Espacio en pantalla de floppy
+        document.addEventListener('keydown', (e) => {
+            const floppyScreen = document.getElementById('floppyScreen');
+            if (!floppyScreen.classList.contains('hide') && (e.key === 'Enter' || e.key === ' ')) {
+                insertFloppy();
+            }
+        });
+
+        // Efecto de parpadeo del cursor en textos
+        setInterval(() => {
+            const progressText = document.getElementById('progressText');
+            if (progressText.textContent.endsWith('...')) {
+                progressText.style.opacity = progressText.style.opacity === '0.5' ? '1' : '0.5';
+            }
+        }, 500);
+
+        // Prevenir recarga accidental
+        window.addEventListener('beforeunload', (e) => {
+            e.preventDefault();
+            return '';
+        });
+    </script>
+</body>
+</html>
