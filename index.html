@@ -18,42 +18,57 @@
             </div>
             <div class="desktop classic-desktop" id="classicDesktop">
                 <!-- Ventana principal de bienvenida -->
-                <div class="classic-window draggable" style="top:30px;left:20px;width:280px;height:200px;">
-                    <div class="classic-window-header">Bienvenidos a MAC OS</div>
-                    <div class="classic-window-content">
-                        <div class="logo-container">
-                            <img src="apple_logo_classic.png" alt="Apple Logo Classic" class="logo-image-classic">
-                            <strong>MAC OS</strong>
-                        </div>
-                        Desde mis primeros pasos como interfaz gráfica hasta mi versión actual.
-                        <br><br>
-                        <em>Una revolución que comenzó en 1984...</em>
-                    </div>
-                </div>
+                <div class="classic-window draggable" style="top:250px;left:320px;width:280px;height:200px;">
+    <div class="classic-window-header">¿Qué es Mac OS?</div>
+    <div class="classic-window-content">
+        <div class="logo-container">
+            <img src="apple_logo_classic.png" alt="Apple Logo Classic" class="logo-image-classic">
+            <strong>MAC OS</strong>
+        </div>
+        Mac OS es el sistema operativo desarrollado por Apple para sus computadoras Mac.<br><br>
+        Combina una interfaz gráfica intuitiva con una base sólida en Unix para ofrecer potencia y estabilidad.
+        <br><br>
+        <em>Desde 1984 redefiniendo la computación personal.</em>
+    </div>
+</div>
+
                 
                 <!-- Segunda ventana - Información de creador -->
-                <div class="classic-window draggable" style="top:250px;left:80px;width:260px;height:160px;">
-                    <div class="classic-window-header">Acerca de Mac OS</div>
-                    <div class="classic-window-content">
-                        Mi creador es <strong>Apple Inc.</strong>; nací para ofrecer una experiencia gráfica.
-                        <br><br>
-                        <div class="logo-container">
-                            <img src="apple_inc_logo_classic.png" alt="Apple Inc. Logo Classic" class="logo-image-classic">
-                            <span>Apple Inc.</span>
-                        </div>
-                        <em>Inspiración: <strong>Xerox PARC</strong></em>
-                        <br>
-                        <small>Centro de investigación pionero en interfaces gráficas</small>
-                    </div>
-                </div>
+                <!-- Segunda ventana - Información de creador -->
+<div class="classic-window draggable" style="top:250px;left:80px;width:260px;height:240px; overflow-y: auto;">
+    <div class="classic-window-header">Acerca de Mac OS</div>
+    <div class="classic-window-content" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="https://s3.amazonaws.com/cms.ipressroom.com/84/files/20164/57321d832cfac277b2d1b225_parc_signage/parc_signage_c1a81187-6b32-488a-922f-0210f1e28db1-prv.jpg" alt="Xerox PARC" style="width: 80px; filter: grayscale(100%) brightness(120%) opacity(0.6); border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1);">
+            <div>
+                <strong>Inspiración: Xerox PARC</strong><br>
+                <small style="font-size: 11px; color: #555;">
+                    Centro de investigación pionero en interfaces gráficas y computación personal.<br>
+                    Fue clave para que Steve Jobs y su equipo adoptaran conceptos revolucionarios.<br>
+                    La primera versión de System 1, lanzada en 1984 con el Macintosh, tomó muchas ideas de aquí.
+                </small>
+            </div>
+        </div>
+        <div style="font-size: 12px; color: #333;">
+            <p>
+                En los años 70, Xerox PARC desarrolló la primera interfaz gráfica de usuario con ventanas, menús y mouse, conceptos que eran innovadores para la época. 
+                Steve Jobs visitó PARC en 1979 y quedó fascinado por estas tecnologías, que luego adaptó y mejoró para el Macintosh.
+            </p>
+            <p>
+                Este legado marcó el inicio de la computación personal moderna y la experiencia gráfica que hoy conocemos en macOS.
+            </p>
+        </div>
+    </div>
+</div>
+
 
                 <!-- Iconos clásicos -->
-                <div class="classic-icon draggable" style="top:350px;left:30px;">
+                <div class="classic-icon draggable" style="top:600px;left:30px;">
                     <div class="classic-icon-image">🗑️</div>
                     <div class="classic-icon-label">Papelera</div>
                 </div>
                 
-                <div class="classic-icon draggable" style="top:350px;left:100px;" id="diskIcon">
+                <div class="classic-icon draggable" style="top:600px;left:100px;" id="diskIcon">
                     <div class="classic-icon-image">💾</div>
                     <div class="classic-icon-label">Mi Disco</div>
                 </div>
@@ -159,7 +174,7 @@
             </div>
             <div class="desktop modern-desktop" id="modernDesktop">
                 <!-- Ventana principal - Mi Mac -->
-                <div class="modern-window draggable" style="top:30px;left:20px;width:380px;height:280px;">
+                <div class="modern-window draggable" style="top:30px;left:20px;width:380px;">
                     <div class="modern-window-header">
                         <div class="traffic-lights">
                             <div class="traffic-light close"></div>
@@ -189,7 +204,7 @@
                 </div>
                 
                 <!-- Segunda ventana - Características -->
-                <div class="modern-window draggable" style="top:320px;left:100px;width:360px;height:260px;">
+                <div class="modern-window draggable" style="top:320px;left:100px;width:360px;">
                     <div class="modern-window-header">
                         <div class="traffic-lights">
                             <div class="traffic-light close"></div>
@@ -224,12 +239,12 @@
                 </div>
 
                 <!-- Iconos modernos -->
-                <div class="modern-icon draggable" style="top:420px;left:50px;" id="memoryIcon">
+                <div class="modern-icon draggable" style="top:600px;left:50px;" id="memoryIcon">
                     <div class="modern-icon-image" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4); font-size: 28px;">🧠</div>
                     <div class="modern-icon-label">Memoria</div>
                 </div>
                 
-                <div class="modern-icon draggable" style="top:420px;left:130px;" id="creativeIcon">
+                <div class="modern-icon draggable" style="top:600px;left:130px;" id="creativeIcon">
                     <div class="modern-icon-image" style="background: linear-gradient(135deg, #667eea, #764ba2); font-size: 28px;">🎨</div>
                     <div class="modern-icon-label">Creative Suite</div>
                 </div>
@@ -287,7 +302,7 @@
                 </div>
                 <div class="concept-icon modern-icon" id="modernUefiConceptIcon">
                     <div class="modern-icon-image" style="background: linear-gradient(135deg, #AF52DE, #6A00A0); font-size: 28px;">🖥️</div>
-                    <div class="modern-icon-label">UEFI</div>
+                    <div class="modern-icon-label">UEFI/LLB</div>
                 </div>
                 <div class="concept-icon modern-icon" id="modernFirmwareConceptIcon">
                     <div class="modern-icon-image" style="background: linear-gradient(135deg, #FF9500, #E06C00); font-size: 28px;">⚙️</div>
@@ -592,41 +607,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Modern Windows
     createModernWindow(
-        'bootWindow',
-        '🧠 Proceso de Arranque',
-        `<div style="background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(78,205,196,0.15)); padding: 20px; border-radius: 20px; margin-bottom: 16px; border: 1px solid rgba(255,107,107,0.2);">
-            <h4 style="color: #FF6B6B; margin-bottom: 16px; font-size: 16px; display: flex; align-items: center; gap: 8px;">
-                ⚡ Pasos de arranque (en primera persona)
-            </h4>
-            <div class="boot-steps">
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,107,107,0.1), rgba(255,107,107,0.05)); border-left-color: #FF6B6B;">
-                    <strong style="color: #FF6B6B;">1. Encendido</strong> — Cuando me enciendes, el firmware despierta el hardware y verifica los componentes básicos.
-                </div>
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,149,0,0.1), rgba(255,149,0,0.05)); border-left-color: #FF9500;">
-                    <strong style="color: #FF9500;">2. POST</strong> — Se realizan pruebas básicas para asegurar que la memoria y los componentes responden correctamente.
-                </div>
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,204,0,0.1), rgba(255,204,0,0.05)); border-left-color: #FFCC00;">
-                    <strong style="color: #FFCC00;">3. Boot Manager</strong> — El gestor de arranque localiza el volumen correcto donde estoy instalado.
-                </div>
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(52,199,89,0.1), rgba(52,199,89,0.05)); border-left-color: #34C759;">
-                    <strong style="color: #34C759;">4. Carga del kernel (XNU)</strong> — Mi núcleo se carga y toma control del sistema.
-                </div>
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(0,122,255,0.1), rgba(0,122,255,0.05)); border-left-color: #007AFF;">
-                    <strong style="color: #007AFF;">5. Kexts y servicios</strong> — Activo controladores y servicios necesarios para el hardware específico.
-                </div>
-                <div class="boot-step" style="background: linear-gradient(90deg, rgba(88,86,214,0.1), rgba(88,86,214,0.05)); border-left-color: #5856D6;">
-                    <strong style="color: #5856D6;">6. Login y sesión</strong> — Finalmente muestro la pantalla de inicio y tu escritorio está listo.
-                </div>
+    'bootWindow',
+    '🧠 Proceso de Arranque en Macs',
+    `<div style="background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(78,205,196,0.15)); padding: 20px; border-radius: 20px; margin-bottom: 16px; border: 1px solid rgba(255,107,107,0.2);">
+        <h4 style="color: #FF6B6B; margin-bottom: 16px; font-size: 16px; display: flex; align-items: center; gap: 8px;">
+            ⚡ Pasos de arranque (Intel y Apple Silicon)
+        </h4>
+        <div class="boot-steps">
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,107,107,0.1), rgba(255,107,107,0.05)); border-left-color: #FF6B6B;">
+                <strong style="color: #FF6B6B;">1. Encendido y Boot ROM</strong> — El hardware se activa y el chip de arranque (Boot ROM) inicia el proceso verificando el hardware básico. <br>
+                <em style="font-size: 12px;">(Intel y Apple Silicon usan este paso, pero en Apple Silicon es parte del SoC y es inmutable).</em>
             </div>
-            <div style="background: rgba(255,255,255,0.3); padding: 12px; border-radius: 12px; margin-top: 16px; font-size: 12px; color: #333;">
-                ⏱️ <strong>Tiempo total:</strong> ~30-60 segundos en un Mac moderno con SSD
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,149,0,0.1), rgba(255,149,0,0.05)); border-left-color: #FF9500;">
+                <strong style="color: #FF9500;">2. POST (Power-On Self Test)</strong> — Se prueban memoria y componentes para asegurar que todo está bien antes de seguir.<br>
+                <em style="font-size: 12px;">(Común en Intel, Apple Silicon lo integra internamente).</em>
             </div>
-        </div>`,
-        'modernDesktop',
-        { top: '60px', left: '180px' },
-        { width: '420px', height: '380px' },
-        true
-    );
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(255,204,0,0.1), rgba(255,204,0,0.05)); border-left-color: #FFCC00;">
+                <strong style="color: #FFCC00;">3. Gestor de arranque</strong> — <br>
+                • En Macs Intel sin T2: UEFI carga el archivo <code>boot.efi</code>.<br>
+                • En Macs Intel con chip T2: Secure Boot comprueba firmas antes de cargar <code>boot.efi</code>.<br>
+                • En Apple Silicon: el Boot ROM carga el LLB (Low-Level Bootloader) que verifica la firma y carga iBoot.<br>
+                <em style="font-size: 12px;">Garantiza que sólo software autorizado arranque.</em>
+            </div>
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(52,199,89,0.1), rgba(52,199,89,0.05)); border-left-color: #34C759;">
+                <strong style="color: #34C759;">4. Carga del kernel (XNU)</strong> — El kernel híbrido Mach + BSD se carga en memoria, iniciando la gestión de hardware, memoria y procesos.<br>
+                <em style="font-size: 12px;">Apple Silicon verifica también el volumen firmado (SSV) para evitar modificaciones maliciosas.</em>
+            </div>
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(0,122,255,0.1), rgba(0,122,255,0.05)); border-left-color: #007AFF;">
+                <strong style="color: #007AFF;">5. Kexts y servicios</strong> — Se cargan los controladores (kexts) y servicios para hardware específico, como gráficos, red y almacenamiento.<br>
+                <em style="font-size: 12px;">En Apple Silicon, la seguridad y control sobre estos módulos es más estricta.</em>
+            </div>
+            <div class="boot-step" style="background: linear-gradient(90deg, rgba(88,86,214,0.1), rgba(88,86,214,0.05)); border-left-color: #5856D6;">
+                <strong style="color: #5856D6;">6. Login y sesión</strong> — Se muestra la pantalla de inicio de sesión y se prepara el escritorio para el usuario.<br>
+                <em style="font-size: 12px;">Proceso idéntico en todas las Macs modernas.</em>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.3); padding: 12px; border-radius: 12px; margin-top: 16px; font-size: 12px; color: #333;">
+            ⏱️ <strong>Tiempo total:</strong> ~30-60 segundos en Mac con SSD, variable según hardware y seguridad.
+        </div>
+    </div>`,
+    'modernDesktop',
+    { top: '60px', left: '180px' },
+    { width: '460px', height: '420px' },
+    true
+);
+
 
     createModernWindow(
         'creativeWindow',
@@ -754,8 +779,8 @@ document.addEventListener('DOMContentLoaded', () => {
             description: 'Desde <strong>Mac OS X (2001)</strong>, el sistema operativo de Apple está basado en una variante de UNIX llamada <strong>Darwin</strong>. Esto le confiere una robusta estabilidad, seguridad y capacidades de multitarea avanzadas.'
         },
         'uefiConcept': {
-            title: '🖥️ UEFI',
-            description: '<strong>UEFI</strong> (Unified Extensible Firmware Interface) reemplazó al BIOS, siendo un firmware moderno que ofrece mayor seguridad y arranques más rápidos en Macs.'
+            title: '🖥️ UEFI/LLB',
+            description: '<strong>UEFI</strong> (Unified Extensible Firmware Interface) reemplazó al BIOS, siendo un firmware moderno que ofrece mayor seguridad y arranques más rápidos en Macs. <strong>LLB</strong> (Low-Level Bootloader), verifica y carga componentes esenciales antes de continuar con el sistema, reforzando la seguridad desde el nivel más bajo.'
         },
         'firmwareConcept': {
             title: '⚙️ Firmware',
